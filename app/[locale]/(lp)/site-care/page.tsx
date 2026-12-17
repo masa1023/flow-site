@@ -273,11 +273,42 @@ const rebuildUnfit = [
 const destinations = [
   {
     label: 'WordPress のまま移す場合',
-    names: ['エックスサーバー', 'さくらのレンタルサーバ', 'AWS'],
+    hosts: [
+      {
+        name: 'エックスサーバー',
+        logo: {
+          src: '/images/site-care/logos/xserver-rental-server.png',
+          width: 292,
+          height: 95,
+          className: 'h-8 w-auto',
+        },
+      },
+      {
+        name: 'さくらのレンタルサーバ',
+        logo: {
+          src: '/images/site-care/logos/sakura-internet.svg',
+          width: 926,
+          height: 360,
+          className: 'h-10 w-auto',
+        },
+      },
+      { name: 'AWS' },
+    ],
   },
   {
     label: 'WordPress をやめて作り直す場合',
-    names: ['Vercel', 'Cloudflare'],
+    hosts: [
+      {
+        name: 'Vercel',
+        logo: {
+          src: '/images/site-care/logos/vercel.svg',
+          width: 261,
+          height: 52,
+          className: 'h-[18px] w-auto',
+        },
+      },
+      { name: 'Cloudflare' },
+    ],
   },
 ]
 
@@ -831,13 +862,24 @@ export default function SiteCarePage() {
                       <dt className="text-[13px] text-neutral-500">
                         {group.label}
                       </dt>
-                      <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                        {group.names.map((name) => (
+                      <dd className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {group.hosts.map((host) => (
                           <span
-                            key={name}
-                            className="whitespace-nowrap rounded-full border border-neutral-200 bg-white px-3 py-1 text-sm font-bold"
+                            key={host.name}
+                            className="flex h-16 items-center justify-center rounded-lg border border-neutral-200 bg-white px-3 font-bold"
                           >
-                            {name}
+                            {host.logo ? (
+                              <Image
+                                src={host.logo.src}
+                                alt={host.name}
+                                width={host.logo.width}
+                                height={host.logo.height}
+                                unoptimized
+                                className={host.logo.className}
+                              />
+                            ) : (
+                              host.name
+                            )}
                           </span>
                         ))}
                       </dd>
@@ -845,7 +887,7 @@ export default function SiteCarePage() {
                   ))}
                 </dl>
                 <p className="mt-3 text-[13px] leading-relaxed text-neutral-500">
-                  ここに無いサーバーへの移行もご相談ください。
+                  ここに無いサーバーへの移行もご相談ください。ロゴは各社の商標で、各社と当社の間に提携関係はありません。
                 </p>
               </div>
               <p className="mt-auto pt-7 text-sm leading-relaxed text-neutral-600">
