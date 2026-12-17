@@ -4,14 +4,19 @@ import {
   Check,
   ChevronDown,
   DatabaseBackup,
+  FileCode2,
   FileSearch,
   FileText,
+  GitBranch,
   History,
   ImageOff,
   KeyRound,
   Layers,
+  Link2,
   MailCheck,
+  Minus,
   MonitorX,
+  ServerOff,
   ShieldCheck,
   X,
 } from 'lucide-react'
@@ -236,20 +241,55 @@ const migrationItems = [
 
 const rebuildPoints = [
   {
+    icon: FileCode2,
     title: 'ページは公開前に書き出す',
     body: 'Next.js などのフレームワークでページをあらかじめ HTML として書き出します。配信は CDN（各地に置かれた配信用のサーバー）が行います。',
   },
   {
+    icon: ServerOff,
     title: '公開する場所にプログラムを置かない',
     body: '閲覧者に届くのは書き出し済みのファイルだけです。WordPress のログイン画面やプラグインを狙った攻撃の対象から外れ、本体やプラグインの更新作業も無くなります。',
   },
   {
+    icon: GitBranch,
     title: 'ソースコードは GitHub で管理する',
     body: 'サイトの中身は変更の履歴とあわせてお客様名義の GitHub に残ります。配信先で障害が起きても、同じ内容を別のサービスから公開し直せます。',
   },
   {
+    icon: Link2,
     title: 'URL と更新の手段は引き継ぐ',
     body: 'ページの URL は変えないか、古い URL から転送します。お知らせのように社内で更新したい箇所には、ブラウザから使える管理画面を用意します。',
+  },
+]
+
+const rebuildFit = ['会社案内', 'サービス紹介', '採用情報', '店舗や医院の案内']
+
+const rebuildUnfit = [
+  '社内で毎日のように記事を更新するサイト',
+  'ネットショップ',
+  '会員機能のあるサイト',
+]
+
+const hosts = [
+  {
+    name: 'エックスサーバー',
+    company: 'エックスサーバー株式会社',
+    logo: '/images/site-care/logos/xserver-rental-server.png',
+    alt: 'XServer レンタルサーバー',
+    width: 292,
+    height: 95,
+    imageClass: 'h-12 w-auto',
+    body: '全プランに自動バックアップが付いていて、過去 14 日分のデータを取り出せます。',
+  },
+  {
+    name: 'さくらのレンタルサーバ',
+    company: 'さくらインターネット株式会社',
+    logo: '/images/site-care/logos/sakura-internet.png',
+    alt: 'SAKURA internet',
+    width: 1276,
+    height: 248,
+    imageClass: 'h-10 w-auto',
+    body: 'バックアップを世代ごとに保存する機能と、公開前に確認するテスト用のサイトを作る機能があります。',
   },
 ]
 
@@ -549,27 +589,27 @@ export default function SiteCarePage() {
         <div className={container}>
           <SectionHead
             title="無料点検でわかること"
-            lead="サイトの URL をもとに、外から見える範囲を調べます。サーバーや管理画面には入らないため、パスワードは必要ありません。"
+            lead="サイトの URL をもとに、外から見える範囲を調べます。サーバーや管理画面には入らないため、パスワードは必要ありません。結果は項目ごとの判定と直し方を書いた報告書でお渡しします。"
           />
 
-          <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
-            <dl className="grid gap-4 sm:grid-cols-2">
-              {checks.map((check) => (
-                <div key={check.item} className="rounded-2xl bg-neutral-50 p-6">
-                  <dt className="flex items-center gap-3 font-bold">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200">
-                      <check.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    {check.item}
-                  </dt>
-                  <dd className="mt-3 text-[15px] leading-[1.85] text-neutral-700">
-                    {check.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {checks.map((check) => (
+              <div key={check.item} className="rounded-2xl bg-neutral-50 p-6">
+                <dt className="flex items-center gap-3 font-bold">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200">
+                    <check.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  {check.item}
+                </dt>
+                <dd className="mt-3 text-[15px] leading-[1.85] text-neutral-700">
+                  {check.body}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-            <div className="self-start rounded-2xl border border-neutral-900 bg-white p-6 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.4)] sm:p-7 lg:sticky lg:top-24">
+          <div className="mt-6 grid gap-6 rounded-2xl border border-neutral-900 bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1fr_auto] lg:items-center lg:gap-10">
+            <div>
               <h3 className="flex items-center gap-2 font-bold">
                 <Check
                   className="h-5 w-5 text-emerald-600"
@@ -581,7 +621,9 @@ export default function SiteCarePage() {
               <p className="mt-2 leading-relaxed text-neutral-700">
                 会社名、サイトの URL、ご連絡先
               </p>
-              <h3 className="mt-6 flex items-center gap-2 border-t border-neutral-200 pt-6 font-bold">
+            </div>
+            <div className="border-t border-neutral-200 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <h3 className="flex items-center gap-2 font-bold">
                 <X
                   className="h-5 w-5 text-red-600"
                   strokeWidth={3}
@@ -592,11 +634,8 @@ export default function SiteCarePage() {
               <p className="mt-2 leading-relaxed text-neutral-700">
                 パスワード、サーバーや管理画面のログイン情報
               </p>
-              <p className="mt-6 border-t border-neutral-200 pt-6 text-[15px] leading-[1.85] text-neutral-700">
-                結果は項目ごとの判定と直し方を書いた報告書でお渡しします。
-              </p>
-              <CtaLink className="mt-6 block w-full px-4" />
             </div>
+            <CtaLink className="block w-full lg:w-auto" />
           </div>
 
           <h3 className="mt-16 text-xl font-bold sm:text-2xl">
@@ -808,6 +847,43 @@ export default function SiteCarePage() {
             サイトあたりです。サーバーの利用料は含みません。サーバーはお客様の名義で契約し、利用料はサーバー会社へ直接お支払いいただきます。
           </p>
 
+          <div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+            <h3 className="text-lg font-bold">移行先のサーバーの例</h3>
+            <p className="mt-2 leading-[1.9] text-neutral-700">
+              移行先はサイトの規模とご予算に合わせて、点検の報告書でご提案します。ご希望のサーバーがある場合はそちらへ移します。
+            </p>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {hosts.map((host) => (
+                <li
+                  key={host.name}
+                  className="rounded-xl border border-neutral-200"
+                >
+                  <div className="flex h-28 items-center justify-center border-b border-neutral-200 px-8">
+                    <Image
+                      src={host.logo}
+                      alt={host.alt}
+                      width={host.width}
+                      height={host.height}
+                      className={host.imageClass}
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="font-bold">{host.name}</p>
+                    <p className="text-[13px] text-neutral-500">
+                      {host.company}
+                    </p>
+                    <p className="mt-2 text-[15px] leading-[1.85] text-neutral-700">
+                      {host.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">
+              ロゴは各社の商標です。各社と当社の間に提携関係はありません。
+            </p>
+          </div>
+
           <dl className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-neutral-200 bg-white p-6">
               <dt className="font-bold">再開後の安全対応</dt>
@@ -836,38 +912,73 @@ export default function SiteCarePage() {
 
           <StaticSiteDiagram />
 
-          <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <h3 className="mt-14 text-xl font-bold sm:text-2xl">
+            作り直しで変わること
+          </h3>
+          <dl className="mt-6 grid gap-4 md:grid-cols-2">
             {rebuildPoints.map((point) => (
               <div
                 key={point.title}
-                className="border-t border-neutral-200 pt-5"
+                className="flex flex-col gap-3 rounded-2xl bg-neutral-50 p-6 sm:flex-row sm:gap-4"
               >
-                <dt className="text-lg font-bold">{point.title}</dt>
-                <dd className="mt-2 leading-[1.9] text-neutral-700">
-                  {point.body}
-                </dd>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200">
+                  <point.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <dt className="text-lg font-bold leading-snug sm:pt-1.5">
+                    {point.title}
+                  </dt>
+                  <dd className="mt-2 text-[15px] leading-[1.85] text-neutral-700">
+                    {point.body}
+                  </dd>
+                </div>
               </div>
             ))}
           </dl>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl bg-emerald-50 p-6">
-              <h3 className="font-bold text-emerald-800">
-                作り直しに向くサイト
-              </h3>
-              <p className="mt-2 leading-[1.9] text-neutral-800">
-                更新が月に数回までのサイト。会社案内、サービス紹介、採用情報、店舗や医院の案内が当てはまります。
+          <h3 className="mt-14 text-xl font-bold sm:text-2xl">
+            作り直しに向くサイト、向かないサイト
+          </h3>
+          <div className="mt-6 grid overflow-hidden rounded-2xl border border-neutral-200 md:grid-cols-2">
+            <div className="bg-emerald-50/70 p-6 sm:p-7">
+              <p className="font-bold text-emerald-800">作り直しに向くサイト</p>
+              <p className="mt-1 text-[15px] text-neutral-700">
+                更新が月に数回までのサイト
               </p>
+              <ul className="mt-4 space-y-2">
+                {rebuildFit.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <Check
+                      className="h-4 w-4 shrink-0 text-emerald-600"
+                      strokeWidth={3}
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="rounded-2xl bg-neutral-100 p-6">
-              <h3 className="font-bold">WordPress のままがよいサイト</h3>
-              <p className="mt-2 leading-[1.9] text-neutral-800">
-                社内で毎日のように記事を更新するサイト、ネットショップ、会員機能のあるサイト。この場合は保守をおすすめします。
+            <div className="border-t border-neutral-200 bg-white p-6 sm:p-7 md:border-l md:border-t-0">
+              <p className="font-bold">WordPress のままがよいサイト</p>
+              <p className="mt-1 text-[15px] text-neutral-700">
+                この場合は保守をおすすめします
               </p>
+              <ul className="mt-4 space-y-2">
+                {rebuildUnfit.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <Minus
+                      className="h-4 w-4 shrink-0 text-neutral-400"
+                      strokeWidth={3}
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <p className="mt-6 leading-[1.9] text-neutral-700">
+          <p className="mt-6 text-[15px] leading-[1.9] text-neutral-600">
             作り直しに向くかどうかは無料点検の報告書に記載します。費用はページ数と機能によって変わるため、点検のあとにお見積りします。このページも
             WordPress を使わず、Next.js で作って公開しています。
           </p>
