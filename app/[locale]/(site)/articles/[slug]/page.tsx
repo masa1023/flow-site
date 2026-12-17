@@ -2,6 +2,11 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
+import {
+  ARTICLE_AUTHOR_NAME,
+  ArticleAuthorCard,
+  ArticleByline,
+} from '@/components/articles/article-author'
 import { ArticleBody } from '@/components/articles/article-body'
 import { SiteCareCta } from '@/components/articles/site-care-cta'
 import { formatArticleDate, getArticle } from '@/lib/articles'
@@ -18,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: article.title,
     description: article.description,
+    authors: [{ name: ARTICLE_AUTHOR_NAME }],
     openGraph: {
       type: 'article',
       title: article.title,
@@ -51,9 +57,11 @@ export default async function ArticlePage({ params }: Props) {
             {formatArticleDate(article.publishedAt)}
           </time>
         </p>
-        <h1 className="mb-8 text-3xl font-bold leading-snug md:text-4xl md:leading-snug">
+        <h1 className="mb-6 text-3xl font-bold leading-snug md:text-4xl md:leading-snug">
           {article.title}
         </h1>
+
+        <ArticleByline />
 
         {article.image && (
           <Image
@@ -68,6 +76,8 @@ export default async function ArticlePage({ params }: Props) {
         )}
 
         <ArticleBody>{article.body}</ArticleBody>
+
+        <ArticleAuthorCard />
 
         <SiteCareCta />
       </div>
