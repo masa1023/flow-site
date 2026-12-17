@@ -13,7 +13,7 @@ import {
 import { cn } from '@/lib/utils'
 
 const fieldClass =
-  'w-full border border-sc-sub bg-white px-3 py-3 text-base text-sc-ink placeholder:text-sc-sub/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-green focus-visible:ring-offset-2'
+  'w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-3 text-base text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30'
 
 function Field({
   id,
@@ -32,26 +32,31 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 flex items-center gap-2 font-bold">
+      <label
+        htmlFor={id}
+        className="mb-2 flex items-center gap-2 text-[15px] font-bold"
+      >
         {label}
         <span
           className={cn(
-            'px-1.5 py-0.5 text-xs font-normal',
+            'rounded px-1.5 py-0.5 text-[11px] font-medium',
             required
-              ? 'bg-sc-ink text-white'
-              : 'border border-sc-line text-sc-sub'
+              ? 'bg-neutral-900 text-white'
+              : 'bg-neutral-100 text-neutral-600'
           )}
         >
           {required ? '必須' : '任意'}
         </span>
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-sm text-sc-sub">{hint}</p>}
+      {hint && !error && (
+        <p className="mt-1.5 text-sm text-neutral-500">{hint}</p>
+      )}
       {error && (
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 text-sm text-sc-red"
+          className="mt-1.5 text-sm text-red-600"
         >
           {error}
         </p>
@@ -93,7 +98,7 @@ export function InspectionForm() {
   })
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
       <Field
         id="company"
         label="会社名・団体名"
@@ -160,17 +165,19 @@ export function InspectionForm() {
       </div>
 
       <fieldset>
-        <legend className="mb-2 font-bold">ご利用中のサーバー</legend>
+        <legend className="mb-2 text-[15px] font-bold">
+          ご利用中のサーバー
+        </legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {SERVER_OPTIONS.map((option) => (
             <label
               key={option.value}
-              className="flex cursor-pointer items-center gap-3 border border-sc-line bg-white px-3 py-3 has-[:checked]:border-sc-ink has-[:checked]:bg-sc-band has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sc-green"
+              className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-neutral-300 bg-white px-3 py-3 text-sm transition-colors [&:has(:checked)]:border-blue-600 [&:has(:checked)]:bg-blue-50 [&:has(:focus-visible)]:ring-2 [&:has(:focus-visible)]:ring-blue-600/30"
             >
               <input
                 type="radio"
                 value={option.value}
-                className="h-4 w-4 accent-sc-ink"
+                className="h-4 w-4 accent-blue-600"
                 {...register('server')}
               />
               <span>{option.label}</span>
@@ -178,7 +185,7 @@ export function InspectionForm() {
           ))}
         </div>
         {errors.server?.message && (
-          <p role="alert" className="mt-1.5 text-sm text-sc-red">
+          <p role="alert" className="mt-1.5 text-sm text-red-600">
             {errors.server.message}
           </p>
         )}
@@ -187,7 +194,7 @@ export function InspectionForm() {
       <Field
         id="note"
         label="気になっていること"
-        hint="再開後に表示がおかしいページ、連絡がつかない制作会社のことなど、分かる範囲で。"
+        hint="表示がおかしいページや、連絡がつかない制作会社のことを分かる範囲でご記入ください。"
         error={errors.note?.message}
       >
         <textarea
@@ -209,12 +216,15 @@ export function InspectionForm() {
         />
       </div>
 
-      <p className="text-sm leading-relaxed text-sc-sub">
+      <p className="text-sm leading-relaxed text-neutral-500">
         入力内容は点検とご連絡だけに使います。パスワードやサーバーのログイン情報は書かないでください。
       </p>
 
       {failed && (
-        <p role="alert" className="border border-sc-red px-4 py-3 text-sc-red">
+        <p
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700"
+        >
           送信できませんでした。時間をおいてもう一度送信するか、hello@flow-inc.ai
           へメールでご連絡ください。
         </p>
@@ -223,7 +233,7 @@ export function InspectionForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-sc-green px-6 py-4 text-lg font-bold text-white transition-colors hover:bg-sc-green-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-green focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto sm:min-w-[18rem]"
+        className="w-full rounded-lg bg-blue-600 px-6 py-4 text-lg font-bold text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.7)] transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {isSubmitting ? '送信しています' : '無料点検を申し込む'}
       </button>

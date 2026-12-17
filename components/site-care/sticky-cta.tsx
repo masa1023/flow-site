@@ -31,7 +31,7 @@ export function StickyCta() {
   return (
     <div
       className={cn(
-        'fixed inset-x-0 bottom-0 z-40 border-t border-sc-ink bg-white p-3 transition-transform duration-200 md:hidden',
+        'fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 p-3 backdrop-blur transition-transform duration-200 md:hidden',
         visible ? 'translate-y-0' : 'translate-y-full'
       )}
       aria-hidden={!visible}
@@ -39,7 +39,7 @@ export function StickyCta() {
       <a
         href="#inspection"
         tabIndex={visible ? 0 : -1}
-        className="block bg-sc-green py-3.5 text-center font-bold text-white"
+        className="block rounded-lg bg-blue-600 py-3.5 text-center font-bold text-white"
       >
         無料点検を申し込む
       </a>
