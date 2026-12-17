@@ -769,7 +769,7 @@ export default function SiteCarePage() {
               ))}
             </ol>
             <Image
-              src="/images/site-care/night-desk.jpg"
+              src="/images/site-care/restored-sites.jpg"
               alt=""
               width={1536}
               height={1024}
