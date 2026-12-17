@@ -8,6 +8,8 @@ export type Article = {
   title: string
   description: string
   publishedAt: string
+  image?: string
+  ogImage?: string
   body: string
 }
 
@@ -28,6 +30,8 @@ function parse(file: string): Article {
     title: meta.title ?? '',
     description: meta.description ?? '',
     publishedAt: meta.publishedAt ?? '',
+    image: meta.image,
+    ogImage: meta.ogImage,
     body,
   }
 }

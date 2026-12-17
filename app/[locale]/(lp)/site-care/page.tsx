@@ -31,10 +31,29 @@ import { InspectionForm } from '@/components/site-care/inspection-form'
 import { StickyCta } from '@/components/site-care/sticky-cta'
 import { cn } from '@/lib/utils'
 
+const title = 'サーバー再開後のサイト無料点検・移行・保守'
+const description =
+  '2026 年 12 月に停止したお名前.com レンタルサーバー・ConoHa WING をご利用の法人・団体向け。再開後のサイトをパスワードなしで無料点検し、直す箇所を報告書でお渡しします。移行は 1 サイト 100,000 円、保守は月額 30,000 円で最低契約期間はありません。'
+const ogImage = '/images/site-care/og.png'
+
 export const metadata: Metadata = {
-  title: 'サーバー再開後のサイト無料点検・移行・保守',
-  description:
-    '2026 年 12 月に停止したお名前.com レンタルサーバー・ConoHa WING をご利用の法人・団体向け。再開後のサイトをパスワードなしで無料点検し、直す箇所を報告書でお渡しします。移行は 1 サイト 100,000 円、保守は月額 30,000 円で最低契約期間はありません。',
+  title,
+  description,
+  openGraph: {
+    type: 'website',
+    locale: 'ja_JP',
+    siteName: 'Flow Inc.',
+    url: '/site-care',
+    title,
+    description,
+    images: [{ url: ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [ogImage],
+  },
 }
 
 const container = 'mx-auto max-w-6xl px-5 sm:px-8'
@@ -570,10 +589,10 @@ export default function SiteCarePage() {
           <Image
             src="/images/site-care/office-check.jpg"
             alt=""
-            width={1536}
-            height={1024}
+            width={1600}
+            height={1066}
             sizes="(min-width: 1024px) 540px, 100vw"
-            className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-[4/5]"
+            className="aspect-[3/2] w-full rounded-3xl object-cover object-[62%_center] lg:aspect-[4/5]"
           />
           <div>
             <h2 className="text-[1.625rem] font-bold leading-[1.45] tracking-tight [font-feature-settings:'palt'] [word-break:auto-phrase] sm:text-4xl sm:leading-[1.4]">
@@ -752,8 +771,8 @@ export default function SiteCarePage() {
             <Image
               src="/images/site-care/night-desk.jpg"
               alt=""
-              width={1536}
-              height={1024}
+              width={1600}
+              height={1066}
               sizes="(min-width: 1024px) 460px, 100vw"
               className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-auto lg:h-full"
             />

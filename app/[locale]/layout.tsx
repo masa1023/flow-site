@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Metadata' })
 
   return {
+    metadataBase: new URL('https://flow-inc.ai'),
     title: {
       default: t('title'),
       template: t('titleTemplate'),

@@ -1,6 +1,10 @@
+import { Fragment } from 'react'
+import Image from 'next/image'
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link } from '@/i18n/navigation'
+import { SiteCareCta } from '@/components/articles/site-care-cta'
+import { StructureDiagram } from '@/components/site-care/diagrams'
 
 const components: Components = {
   h2: ({ node: _node, ...props }) => (
@@ -41,12 +45,27 @@ const components: Components = {
         {children}
       </a>
     ),
+  img: ({ node: _node, src, alt = '', title }) =>
+    typeof src === 'string' ? (
+      <span className="my-8 block">
+        <Image
+          src={src}
+          alt={alt}
+          width={1600}
+          height={840}
+          sizes="(min-width: 768px) 704px, 100vw"
+          className="h-auto w-full rounded-xl border"
+        />
+        {title && (
+          <span className="mt-2 block text-center text-sm text-muted-foreground">
+            {title}
+          </span>
+        )}
+      </span>
+    ) : null,
   table: ({ node: _node, ...props }) => (
     <div className="my-6 overflow-x-auto">
-      <table
-        className="w-full min-w-[34rem] border-collapse text-sm"
-        {...props}
-      />
+      <table className="w-full border-collapse text-sm" {...props} />
     </div>
   ),
   th: ({ node: _node, ...props }) => (
@@ -60,10 +79,36 @@ const components: Components = {
   ),
 }
 
+// 原稿の「<!-- embed:名前 -->」の行を部品に置き換える
+const EMBEDS: Record<string, React.ReactNode> = {
+  'site-care-cta': <SiteCareCta />,
+  structure: (
+    <div className="my-8 text-neutral-900">
+      <StructureDiagram stacked separatedLabel="会社を分けた構成" />
+    </div>
+  ),
+}
+
+const EMBED_LINE = /^<!-- embed:([a-z-]+) -->$/m
+
 export function ArticleBody({ children }: { children: string }) {
+  const parts = children.split(EMBED_LINE)
+
   return (
-    <Markdown remarkPlugins={[remarkGfm]} components={components}>
-      {children}
-    </Markdown>
+    <>
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <Fragment key={index}>{EMBEDS[part]}</Fragment>
+        ) : (
+          <Markdown
+            key={index}
+            remarkPlugins={[remarkGfm]}
+            components={components}
+          >
+            {part}
+          </Markdown>
+        )
+      )}
+    </>
   )
 }

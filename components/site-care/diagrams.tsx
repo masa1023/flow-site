@@ -38,9 +38,15 @@ function Node({
   )
 }
 
-export function StructureDiagram() {
+export function StructureDiagram({
+  stacked = false,
+  separatedLabel = '保守で整える構成',
+}: {
+  stacked?: boolean
+  separatedLabel?: string
+}) {
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className={cn('grid gap-6', !stacked && 'lg:grid-cols-2')}>
       <figure className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
         <figcaption className="flex items-center justify-between gap-3">
           <span className="text-lg font-bold">よくある構成</span>
@@ -63,7 +69,7 @@ export function StructureDiagram() {
 
       <figure className="rounded-2xl border border-neutral-900 bg-white p-6 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.4)] sm:p-8">
         <figcaption className="flex items-center justify-between gap-3">
-          <span className="text-lg font-bold">保守で整える構成</span>
+          <span className="text-lg font-bold">{separatedLabel}</span>
           <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
             止まっても戻せる
           </span>

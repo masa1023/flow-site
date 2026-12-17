@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { ArticleBody } from '@/components/articles/article-body'
+import { SiteCareCta } from '@/components/articles/site-care-cta'
 import { formatArticleDate, getArticle } from '@/lib/articles'
 
 type Props = {
@@ -12,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const article = getArticle(slug)
   if (!article) return {}
+  const image = article.ogImage ?? article.image
   return {
     title: article.title,
     description: article.description,
@@ -20,6 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.title,
       description: article.description,
       publishedTime: article.publishedAt,
+      ...(image && { images: [{ url: image, width: 1200, height: 630 }] }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.description,
+      ...(image && { images: [image] }),
     },
   }
 }
@@ -45,21 +55,21 @@ export default async function ArticlePage({ params }: Props) {
           {article.title}
         </h1>
 
+        {article.image && (
+          <Image
+            src={article.image}
+            alt=""
+            width={1600}
+            height={900}
+            priority
+            sizes="(min-width: 768px) 704px, 100vw"
+            className="mb-8 aspect-[16/9] w-full rounded-2xl object-cover"
+          />
+        )}
+
         <ArticleBody>{article.body}</ArticleBody>
 
-        <aside className="mt-14 rounded-lg border bg-muted/40 p-6">
-          <p className="font-semibold">自社での対応が難しい場合</p>
-          <p className="mt-2 leading-loose text-muted-foreground">
-            会社名と URL
-            だけで、サイトを外から無料で点検します。パスワードはお聞きしません。
-          </p>
-          <Link
-            href="/site-care"
-            className="mt-4 inline-block font-semibold underline underline-offset-4"
-          >
-            無料点検の内容を見る
-          </Link>
-        </aside>
+        <SiteCareCta />
       </div>
     </article>
   )
