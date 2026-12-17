@@ -172,6 +172,7 @@
     "founderBlog": "Founder's Blog",
     "support": "Support",
     "securityPolicy": "Information Security Policy",
+    "privacyPolicy": "Privacy Policy",
     "address": "8F Wind Ebisu Building, 2-4-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021, Japan",
     "copyright": "© {year} Flow Inc. All rights reserved."
   },
@@ -214,6 +215,91 @@
       "body": "The Company shall periodically review and continuously improve this Policy in response to changes in the information security environment, business content, and information security risks."
     },
     "enactedOn": "Enacted on: April 23, 2026",
+    "company": "Flow Inc.",
+    "representative": "Representative Director: Masanobu Minami"
+  },
+  "PrivacyPolicy": {
+    "title": "Privacy Policy",
+    "intro": "Flow Inc. (\"the Company\") handles the personal information of its customers and of visitors to its website in compliance with Japan's Act on the Protection of Personal Information and other applicable laws. This page explains what information the Company collects, how it is used, what is sent to external services, and how to contact us.",
+    "sections": [
+      {
+        "title": "Business operator",
+        "body": "Flow Inc.\n8F Wind Ebisu Building, 2-4-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021, Japan\nRepresentative Director: Masanobu Minami"
+      },
+      {
+        "title": "Information we collect",
+        "body": "The Company collects the following information.",
+        "items": [
+          "Contact form: name, email address, company name, and the content of the inquiry",
+          "Free site inspection request: company or organization name, URL of the site to inspect, name, email address, hosting service in use, and the content of the request",
+          "Pre-training questionnaire: name, company name, role and work description, email address, and answers to the questionnaire",
+          "Information received in the course of business: names, affiliations, and contact details on business cards, emails, and contracts",
+          "Access records: pages viewed, referrer, browser and device type, IP address, and identifiers such as cookies"
+        ]
+      },
+      {
+        "title": "Purposes of use",
+        "body": "The Company uses the information within the scope of the following purposes.",
+        "items": [
+          "Responding to inquiries and consultations",
+          "Carrying out the free inspection, sending the report, and making proposals based on its results",
+          "Providing the services requested, concluding and performing contracts, and billing",
+          "Preparing and delivering training",
+          "Informing existing business contacts about the Company's services",
+          "Understanding and improving how the website is used, and measuring the effect of advertising"
+        ]
+      },
+      {
+        "title": "Provision to third parties",
+        "body": "The Company does not provide personal information to third parties without the consent of the person concerned, except in the following cases.",
+        "items": [
+          "When required by law",
+          "When necessary to protect a person's life, body, or property and it is difficult to obtain the person's consent",
+          "When it is necessary to cooperate with a national or local government body performing duties prescribed by law"
+        ]
+      },
+      {
+        "title": "Outsourcing and external services",
+        "body": "The Company may entrust the handling of personal information to external providers to the extent necessary to achieve the purposes of use. The following external services are used to operate the website and the business, and information submitted through the forms is processed and stored through them. The servers of these providers may be located outside Japan.",
+        "items": [
+          "Vercel (Vercel Inc.): website delivery and access statistics",
+          "Mailgun (Mailgun Technologies, Inc.): sending the emails that notify the Company of form submissions",
+          "Supabase (Supabase, Inc.): storing answers to the pre-training questionnaire",
+          "Google Workspace (Google LLC): email and document storage"
+        ]
+      },
+      {
+        "title": "Cookies, analytics, and advertising",
+        "body": "The website uses the following services. The Company does not identify individuals from this information.",
+        "items": [
+          "Vercel Web Analytics: counts page views and referrers without using cookies",
+          "Google Ads: uses cookies to measure the effect of advertising and sends information about ad clicks and completed form submissions to Google. How Google handles this information is described at https://policies.google.com/technologies/partner-sites",
+          "Bonsai Cast: counts plays and clicks of the video shown on the website"
+        ],
+        "note": "You can disable cookies in your browser settings. The website remains available with cookies disabled."
+      },
+      {
+        "title": "Security measures",
+        "body": "To prevent leakage, loss, or damage of personal information, the Company manages access rights, protects devices and accounts, and reviews its contractors. The policy is set out in the Information Security Policy.",
+        "link": {
+          "label": "Information Security Policy",
+          "href": "/security-policy"
+        }
+      },
+      {
+        "title": "Requests for disclosure, correction, and suspension of use",
+        "body": "When a person requests disclosure, correction, addition, deletion, suspension of use, or suspension of provision to third parties of the personal information the Company holds about them, the Company will verify the person's identity and respond in accordance with the law. Please contact the address below."
+      },
+      {
+        "title": "Contact",
+        "body": "Flow Inc. Personal Information Inquiries\nEmail: hello@flow-inc.ai"
+      },
+      {
+        "title": "Revisions",
+        "body": "The Company may revise this policy in response to changes in the law or in its services. Revisions will be announced on this page."
+      }
+    ],
+    "enactedOn": "Enacted: December 18, 2026",
     "company": "Flow Inc.",
     "representative": "Representative Director: Masanobu Minami"
   }

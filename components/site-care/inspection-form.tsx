@@ -217,7 +217,16 @@ export function InspectionForm() {
       </div>
 
       <p className="text-sm leading-relaxed text-neutral-500">
-        入力内容は点検とご連絡だけに使います。パスワードやサーバーのログイン情報は書かないでください。
+        入力内容は点検とご連絡だけに使います。取り扱いは
+        <a
+          href="/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-neutral-900"
+        >
+          プライバシーポリシー
+        </a>
+        に記載しています。パスワードやサーバーのログイン情報は書かないでください。
       </p>
 
       {failed && (

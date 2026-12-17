@@ -589,10 +589,10 @@ export default function SiteCarePage() {
           <Image
             src="/images/site-care/office-check.jpg"
             alt=""
-            width={1600}
-            height={1066}
+            width={1536}
+            height={1024}
             sizes="(min-width: 1024px) 540px, 100vw"
-            className="aspect-[3/2] w-full rounded-3xl object-cover object-[62%_center] lg:aspect-[4/5]"
+            className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-[4/5]"
           />
           <div>
             <h2 className="text-[1.625rem] font-bold leading-[1.45] tracking-tight [font-feature-settings:'palt'] [word-break:auto-phrase] sm:text-4xl sm:leading-[1.4]">
@@ -771,8 +771,8 @@ export default function SiteCarePage() {
             <Image
               src="/images/site-care/night-desk.jpg"
               alt=""
-              width={1600}
-              height={1066}
+              width={1536}
+              height={1024}
               sizes="(min-width: 1024px) 460px, 100vw"
               className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-auto lg:h-full"
             />

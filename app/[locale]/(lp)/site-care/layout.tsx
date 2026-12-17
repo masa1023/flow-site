@@ -104,6 +104,12 @@ export default function SiteCareLayout({
               >
                 情報セキュリティ基本方針
               </Link>
+              <Link
+                href="/privacy-policy"
+                className="transition-colors hover:text-white"
+              >
+                プライバシーポリシー
+              </Link>
             </div>
           </div>
           <p className="mt-10 border-t border-white/10 pt-6 text-[13px] leading-relaxed">
