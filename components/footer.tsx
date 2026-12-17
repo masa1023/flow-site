@@ -16,6 +16,7 @@ export async function Footer() {
     [t('company')]: [
       { name: t('ourTeam'), href: '/#team' },
       { name: t('securityPolicy'), href: '/security-policy' },
+      { name: t('privacyPolicy'), href: '/privacy-policy' },
     ],
     [t('resources')]: [
       { name: t('founderBlog'), href: 'https://masa373.work/' },

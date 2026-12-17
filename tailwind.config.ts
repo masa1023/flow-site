@@ -14,6 +14,16 @@ const config: Config = {
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
+      fontFamily: {
+        lp: [
+          'var(--font-lp-latin)',
+          'var(--font-lp-jp)',
+          'Hiragino Sans',
+          'Yu Gothic',
+          'Meiryo',
+          'sans-serif',
+        ],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
