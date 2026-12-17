@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { CircleCheck } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { GoogleAdsConversion } from '@/components/site-care/google-ads'
 
 export const metadata: Metadata = {
   title: '無料点検のお申し込みを受け付けました',
@@ -16,6 +17,7 @@ const next = [
 export default function SiteCareThanksPage() {
   return (
     <section className="bg-neutral-50 py-16 lg:py-24">
+      <GoogleAdsConversion />
       <div className="mx-auto max-w-2xl px-5 sm:px-8">
         <div className="rounded-3xl border border-neutral-200 bg-white p-7 sm:p-10">
           <CircleCheck

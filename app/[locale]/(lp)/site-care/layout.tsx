@@ -1,6 +1,7 @@
 import { Inter, Noto_Sans_JP } from 'next/font/google'
 import { Waves } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { GoogleAdsTag } from '@/components/site-care/google-ads'
 
 const latin = Inter({
   subsets: ['latin'],
@@ -65,6 +66,8 @@ export default function SiteCareLayout({
           </Link>
         </div>
       </header>
+
+      <GoogleAdsTag />
 
       <main>{children}</main>
 
