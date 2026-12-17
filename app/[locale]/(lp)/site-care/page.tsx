@@ -270,26 +270,14 @@ const rebuildUnfit = [
   '会員機能のあるサイト',
 ]
 
-const hosts = [
+const destinations = [
   {
-    name: 'エックスサーバー',
-    company: 'エックスサーバー株式会社',
-    logo: '/images/site-care/logos/xserver-rental-server.png',
-    alt: 'XServer レンタルサーバー',
-    width: 292,
-    height: 95,
-    imageClass: 'h-12 w-auto',
-    body: '全プランに自動バックアップが付いていて、過去 14 日分のデータを取り出せます。',
+    label: 'WordPress のまま移す場合',
+    names: ['エックスサーバー', 'さくらのレンタルサーバ', 'AWS'],
   },
   {
-    name: 'さくらのレンタルサーバ',
-    company: 'さくらインターネット株式会社',
-    logo: '/images/site-care/logos/sakura-internet.png',
-    alt: 'SAKURA internet',
-    width: 1276,
-    height: 248,
-    imageClass: 'h-10 w-auto',
-    body: 'バックアップを世代ごとに保存する機能と、公開前に確認するテスト用のサイトを作る機能があります。',
+    label: 'WordPress をやめて作り直す場合',
+    names: ['Vercel', 'Cloudflare'],
   },
 ]
 
@@ -549,10 +537,10 @@ export default function SiteCarePage() {
           className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}
         >
           <Image
-            src="/images/site-care/desk-notebook.jpg"
+            src="/images/site-care/office-check.jpg"
             alt=""
-            width={1600}
-            height={1067}
+            width={1536}
+            height={1024}
             sizes="(min-width: 1024px) 540px, 100vw"
             className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-[4/5]"
           />
@@ -731,10 +719,10 @@ export default function SiteCarePage() {
               ))}
             </ol>
             <Image
-              src="/images/site-care/desk-laptop.jpg"
+              src="/images/site-care/night-desk.jpg"
               alt=""
-              width={1600}
-              height={1067}
+              width={1536}
+              height={1024}
               sizes="(min-width: 1024px) 460px, 100vw"
               className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-auto lg:h-full"
             />
@@ -835,6 +823,31 @@ export default function SiteCarePage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-7 rounded-xl bg-neutral-50 p-5">
+                <p className="text-sm font-bold">移行先の例</p>
+                <dl className="mt-3 space-y-3">
+                  {destinations.map((group) => (
+                    <div key={group.label}>
+                      <dt className="text-[13px] text-neutral-500">
+                        {group.label}
+                      </dt>
+                      <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                        {group.names.map((name) => (
+                          <span
+                            key={name}
+                            className="whitespace-nowrap rounded-full border border-neutral-200 bg-white px-3 py-1 text-sm font-bold"
+                          >
+                            {name}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 text-[13px] leading-relaxed text-neutral-500">
+                  ここに無いサーバーへの移行もご相談ください。
+                </p>
+              </div>
               <p className="mt-auto pt-7 text-sm leading-relaxed text-neutral-600">
                 3 か月目からは月額 30,000
                 円で保守を続けるか、そこで終えるかを選べます。
@@ -846,43 +859,6 @@ export default function SiteCarePage() {
             料金は 1
             サイトあたりです。サーバーの利用料は含みません。サーバーはお客様の名義で契約し、利用料はサーバー会社へ直接お支払いいただきます。
           </p>
-
-          <div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
-            <h3 className="text-lg font-bold">移行先のサーバーの例</h3>
-            <p className="mt-2 leading-[1.9] text-neutral-700">
-              移行先はサイトの規模とご予算に合わせて、点検の報告書でご提案します。ご希望のサーバーがある場合はそちらへ移します。
-            </p>
-            <ul className="mt-6 grid gap-4 md:grid-cols-2">
-              {hosts.map((host) => (
-                <li
-                  key={host.name}
-                  className="rounded-xl border border-neutral-200"
-                >
-                  <div className="flex h-28 items-center justify-center border-b border-neutral-200 px-8">
-                    <Image
-                      src={host.logo}
-                      alt={host.alt}
-                      width={host.width}
-                      height={host.height}
-                      className={host.imageClass}
-                    />
-                  </div>
-                  <div className="p-5">
-                    <p className="font-bold">{host.name}</p>
-                    <p className="text-[13px] text-neutral-500">
-                      {host.company}
-                    </p>
-                    <p className="mt-2 text-[15px] leading-[1.85] text-neutral-700">
-                      {host.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">
-              ロゴは各社の商標です。各社と当社の間に提携関係はありません。
-            </p>
-          </div>
 
           <dl className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-neutral-200 bg-white p-6">
