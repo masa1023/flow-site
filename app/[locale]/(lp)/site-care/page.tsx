@@ -39,6 +39,8 @@ const ogImage = '/images/site-care/og.png'
 export const metadata: Metadata = {
   title,
   description,
+  // 英語設定のブラウザは /en/site-care へ転送されるが、内容は同じ日本語のページ
+  alternates: { canonical: '/site-care' },
   openGraph: {
     type: 'website',
     locale: 'ja_JP',
