@@ -7,8 +7,6 @@ import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
-import { Navigation } from '@/components/navigation'
-import { Footer } from '@/components/footer'
 import { Analytics } from '@vercel/analytics/next'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -99,20 +97,11 @@ export default async function LocaleLayout({ children, params }: Props) {
             enableSystem
             disableTransitionOnChange={false}
           >
-            <div className="flex flex-col min-h-screen">
-              <Navigation />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
+            {children}
             <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />
-        <script
-          src="https://pub-c323502dc7a54105962f8b169ff52c60.r2.dev/embed.js"
-          data-project-id="461af8b8-8236-4e17-913f-47c713203750"
-          async
-        ></script>
       </body>
     </html>
   )

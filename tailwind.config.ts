@@ -14,6 +14,15 @@ const config: Config = {
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
+      fontFamily: {
+        biz: [
+          'var(--font-biz)',
+          'Hiragino Sans',
+          'Yu Gothic',
+          'Meiryo',
+          'sans-serif',
+        ],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
@@ -53,6 +62,18 @@ const config: Config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        sc: {
+          ink: '#14274E',
+          sub: '#4A5878',
+          line: '#C9D1DE',
+          band: '#EEF2F7',
+          green: '#0E7C4A',
+          'green-dark': '#0A5E38',
+          'green-bg': '#E4F3EA',
+          amber: '#9A5200',
+          'amber-bg': '#FFF1CC',
+          red: '#B3261E',
+        },
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
