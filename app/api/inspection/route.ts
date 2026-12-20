@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import formData from 'form-data'
-import Mailgun from 'mailgun.js'
+import { isEmailConfigured, sendNotificationEmail } from '@/lib/email'
 import {
   inspectionSchema,
   SERVER_OPTIONS,
@@ -30,11 +29,7 @@ export async function POST(request: NextRequest) {
 
   const { company, siteUrl, name, email, server, note } = parsed.data
 
-  const MAILGUN_API_KEY = process.env.MAILGUN_API_KEY
-  const MAILGUN_DOMAIN = process.env.MAILGUN_DOMAIN
-  const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL
-
-  if (!MAILGUN_API_KEY || !MAILGUN_DOMAIN || !NOTIFICATION_EMAIL) {
+  if (!isEmailConfigured()) {
     console.error('Missing required environment variables')
     return NextResponse.json(
       { error: 'Server configuration error' },
@@ -44,9 +39,6 @@ export async function POST(request: NextRequest) {
 
   const serverLabel =
     SERVER_OPTIONS.find((option) => option.value === server)?.label ?? server
-
-  const mailgun = new Mailgun(formData)
-  const mg = mailgun.client({ username: 'api', key: MAILGUN_API_KEY })
 
   const rows: [string, string][] = [
     ['会社名・団体名', company],
@@ -58,10 +50,9 @@ export async function POST(request: NextRequest) {
   ]
 
   try {
-    await mg.messages.create(MAILGUN_DOMAIN, {
-      from: `Flow Inc Site Care <noreply@${MAILGUN_DOMAIN}>`,
-      to: NOTIFICATION_EMAIL,
-      'h:Reply-To': email,
+    await sendNotificationEmail({
+      fromName: 'Flow Inc Site Care',
+      replyTo: email,
       subject: `[無料点検] ${company}`,
       html: `
         <h2>無料点検のお申し込み</h2>
