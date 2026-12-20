@@ -165,7 +165,7 @@ The app uses Next.js server-side features (next-intl request proxy, dynamic loca
 
 ### Environment Variables
 
-Create `.env.local` for local development. See `.env.example` for the current set of variables (e.g., Mailgun credentials for the contact form API route).
+Create `.env.local` for local development. See `.env.example` for the current set of variables (e.g., Resend credentials for the form API routes).
 
 ### Customization Options
 

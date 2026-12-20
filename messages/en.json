@@ -263,7 +263,7 @@
         "body": "The Company may entrust the handling of personal information to external providers to the extent necessary to achieve the purposes of use. The following external services are used to operate the website and the business, and information submitted through the forms is processed and stored through them. The servers of these providers may be located outside Japan.",
         "items": [
           "Vercel (Vercel Inc.): website delivery and access statistics",
-          "Mailgun (Mailgun Technologies, Inc.): sending the emails that notify the Company of form submissions",
+          "Resend (Resend, Inc.): sending the emails that notify the Company of form submissions",
           "Supabase (Supabase, Inc.): storing answers to the pre-training questionnaire",
           "Google Workspace (Google LLC): email and document storage"
         ]

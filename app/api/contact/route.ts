@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import formData from 'form-data'
-import Mailgun from 'mailgun.js'
+import { isEmailConfigured, sendNotificationEmail } from '@/lib/email'
 
 interface ContactFormData {
   name: string
@@ -21,11 +20,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const MAILGUN_API_KEY = process.env.MAILGUN_API_KEY
-  const MAILGUN_DOMAIN = process.env.MAILGUN_DOMAIN
-  const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL
-
-  if (!MAILGUN_API_KEY || !MAILGUN_DOMAIN || !NOTIFICATION_EMAIL) {
+  if (!isEmailConfigured()) {
     console.error('Missing required environment variables')
     return NextResponse.json(
       { error: 'Server configuration error' },
@@ -33,16 +28,8 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const mailgun = new Mailgun(formData)
-
-  const mg = mailgun.client({
-    username: 'api',
-    key: MAILGUN_API_KEY,
-  })
-
   const emailData = {
-    from: `Flow Inc Contact Form <noreply@${MAILGUN_DOMAIN}>`,
-    to: NOTIFICATION_EMAIL,
+    fromName: 'Flow Inc Contact Form',
     subject: `New Contact Form Submission from ${name}`,
     html: `
         <h2>New Contact Form Submission</h2>
@@ -57,7 +44,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await mg.messages.create(MAILGUN_DOMAIN, emailData)
+    await sendNotificationEmail(emailData)
 
     return NextResponse.json(
       { message: 'Email sent successfully' },

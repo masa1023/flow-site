@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import formData from 'form-data'
-import Mailgun from 'mailgun.js'
 import { intakeSchema } from '@/lib/intake/schema'
 import { getServiceRoleClient } from '@/lib/supabase'
 import {
   buildIntakeEmailHtml,
   buildIntakeEmailSubject,
 } from '@/lib/intake/notify'
+import { isEmailConfigured, sendNotificationEmail } from '@/lib/email'
 
 export async function POST(request: NextRequest) {
   let body: unknown
@@ -25,12 +24,8 @@ export async function POST(request: NextRequest) {
   }
   const data = parsed.data
 
-  const MAILGUN_API_KEY = process.env.MAILGUN_API_KEY
-  const MAILGUN_DOMAIN = process.env.MAILGUN_DOMAIN
-  const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL
-
-  if (!MAILGUN_API_KEY || !MAILGUN_DOMAIN || !NOTIFICATION_EMAIL) {
-    console.error('Missing Mailgun env vars')
+  if (!isEmailConfigured()) {
+    console.error('Missing email env vars')
     return NextResponse.json(
       { error: 'Server configuration error' },
       { status: 500 }
@@ -82,19 +77,15 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const mailgun = new Mailgun(formData)
-  const mg = mailgun.client({ username: 'api', key: MAILGUN_API_KEY })
-
   try {
-    await mg.messages.create(MAILGUN_DOMAIN, {
-      from: `Flow Intake Form <noreply@${MAILGUN_DOMAIN}>`,
-      to: NOTIFICATION_EMAIL,
-      'h:Reply-To': data.email,
+    await sendNotificationEmail({
+      fromName: 'Flow Intake Form',
+      replyTo: data.email,
       subject: buildIntakeEmailSubject(data),
       html: buildIntakeEmailHtml(data),
     })
   } catch (error) {
-    console.error('Mailgun send error:', error)
+    console.error('Email send error:', error)
     // データは保存済みなので、メール失敗はログに残しつつ 200 返却
     // (Masa は Supabase ダッシュボードから回答を確認可能)
     return NextResponse.json(
