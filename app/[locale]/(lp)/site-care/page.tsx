@@ -127,7 +127,7 @@ const remaining = [
     icon: History,
     tone: 'bg-amber-50 text-amber-600',
     title: '12 月 12 日以降の更新が消えている恐れ',
-    body: '復元に使われたのは 12 月 12 日 19 時 50 分より前のバックアップです。そのあとに公開したお知らせや、書き換えた料金・営業時間は古い内容に戻っている可能性があります。',
+    body: '復元に使われたのは 12 月 12 日 6 時より前のバックアップです。そのあとに公開したお知らせや、書き換えた料金・営業時間は古い内容に戻っている可能性があります。',
   },
   {
     icon: KeyRound,
@@ -504,7 +504,7 @@ export default function SiteCarePage() {
         <div className={container}>
           <SectionHead
             title="再開の連絡が届いても、|利用者側の作業は残っています"
-            lead="両サービスを運営する GMO インターネットの公式発表（2026 年 12 月 17 日時点）をもとに、起きたことと利用者に求められていることを整理しました。"
+            lead="両サービスを運営する GMO インターネットの公式発表（2026 年 12 月 20 日時点）をもとに、起きたことと利用者に求められていることを整理しました。"
           />
 
           <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.35)] sm:p-9">
